@@ -19,3 +19,7 @@ One sentence carries the division of labor:
 > rttp resolves where & when; iqa states whether — and where the two agree, action begins.
 
 Conformance runs are public and byte-replayable in [`Aicent-Stack/conformance`](https://github.com/Aicent-Stack/conformance) and at [iqa.org/conformance/](https://iqa.org/conformance/). The dated public record is at [iqa.org/brief/](https://iqa.org/brief/).
+
+## Vertical scenario (2026-12-22)
+
+The early narrative above stays frozen in [`archive/frozen-genesis.md`](archive/frozen-genesis.md). A separate vertical scenario is now documented in [`scenario/README.md`](scenario/README.md): **SCENARIO 8 · MULTI-TENANT HOSTING**, using the root-authorized `cmtn/*` scoped key. The public declaration and offline verifier are at https://cmtn.com/seal/ · https://cmtn.com/seal/verify · https://cmtn.com/.
