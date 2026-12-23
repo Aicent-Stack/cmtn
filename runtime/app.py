@@ -24,6 +24,13 @@ def verify_offline(receipt):
     cs = dict(CRED); csig = bytes.fromhex(cs.pop('sig'))
     if not E.verify(ROOT_PUB, canonical(cs), csig):
         return False, 'credential_root_sig_bad'
+    seq_alloc = cs.get('seq_alloc')
+    seal_seq = receipt.get('seal_seq')
+    if seal_seq is not None:
+        if not isinstance(seq_alloc, list) or len(seq_alloc) != 2:
+            return False, 'seq_alloc_missing'
+        if not isinstance(seal_seq, int) or not (seq_alloc[0] <= seal_seq <= seq_alloc[1]):
+            return False, 'seq_out_of_alloc'
     if cs.get('scope') != SCOPE:
         return False, 'scope_drift'
     scoped_pub = bytes.fromhex(cs['scoped_pub'])
@@ -76,7 +83,7 @@ class H(BaseHTTPRequestHandler):
         if p == '/api/verify':
             receipt = obj.get('receipt', obj)
             ok, why = verify_offline(receipt)
-            return self._send(200, {'ok': ok, 'why': why,
+            return self._send(200, {'ok': ok, 'why': why, 'organ_stamp': 'IQA Organ Stamp (delegated)', 'seal_seq': receipt.get('seal_seq'), 'seq_alloc': CRED.get('seq_alloc'),
                                     'scope': CRED.get('scope'), 'serial': CRED.get('serial'),
                                     'tenant': receipt.get('tenant'), 'host_organ': receipt.get('host_organ')})
         self._send(404, {'error': 'not found'})
