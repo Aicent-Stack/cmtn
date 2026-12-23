@@ -64,7 +64,7 @@ document.getElementById('vbtn').addEventListener('click',async()=>{
   const vj=document.getElementById('vjson');
   vj.style.display=r.body.ok?'block':'none';
   vj.innerHTML = r.body.ok
-    ? JSON.stringify({scope:r.body.scope,serial:r.body.serial,result:r.body.why,organ_stamp:r.body.organ_stamp,seal_seq:r.body.seal_seq,seq_budget:(r.body.seal_seq!=null&&r.body.seq_alloc?r.body.seal_seq+' / '+r.body.seq_alloc[1]:null), seq_alloc_range:r.body.seq_alloc},null,2)+IQA_SEAL
+    ? JSON.stringify({scope:r.body.scope,serial:r.body.serial,result:r.body.why,organ_stamp:r.body.organ_stamp,verification_path:r.body.verification_path,intent_uri:r.body.intent_uri,route_shard:r.body.route_shard,canonical_digest:r.body.canonical_digest,seal_seq:r.body.seal_seq,seq_budget:(r.body.seal_seq!=null&&r.body.seq_alloc?r.body.seal_seq+' / '+r.body.seq_alloc[1]:null), seq_alloc_range:r.body.seq_alloc},null,2)+IQA_SEAL
     : JSON.stringify(refusalRecord(rec, r.body.why),null,2)+IQA_REFUSAL_SEAL;
   st.textContent += r.body.ok
     ? ((r.body.organ_stamp ? ' | '+r.body.organ_stamp : '') + (r.body.seal_seq!=null ? ' · seal_seq '+r.body.seal_seq+' / '+(r.body.seq_alloc?r.body.seq_alloc[1]:'?') : ''))
